@@ -63,6 +63,22 @@ export const QualityProvider = ({ children }) => {
     return res.data
   }
 
+  const updateNCR = async (id, data) => {
+    const res = await axios.put(`${API_BASE}/ncr/${id}`, data)
+    await fetchNCRs()
+    return res.data
+  }
+
+  const fetchNCRById = async (id) => {
+    const res = await axios.get(`${API_BASE}/ncr/${id}`)
+    return res.data
+  }
+
+  const fetchNCRHistory = async (id) => {
+    const res = await axios.get(`${API_BASE}/ncr/${id}/history`)
+    return res.data
+  }
+
   const createCAPA = async (data) => {
     const res = await axios.post(`${API_BASE}/capa`, data)
     await fetchCAPAs()
@@ -80,7 +96,8 @@ export const QualityProvider = ({ children }) => {
     <QualityContext.Provider value={{
       inspections, ncrs, capas, stats, loading,
       fetchInspections, fetchNCRs, fetchCAPAs, fetchStats,
-      createInspection, createNCR, createCAPA
+      createInspection, createNCR, createCAPA,
+      updateNCR, fetchNCRById, fetchNCRHistory
     }}>
       {children}
     </QualityContext.Provider>
